@@ -222,8 +222,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 // Valores: preencher "valor" (número em reais). null = a definir.
 const DEMANDAS=[
   {data:"24/11",titulo:"Domus",valor:215,conta:"2 vídeos × R$ 80 + 1 carrossel × R$ 55",desc:"Peças entregues para a Domus.",itens:["Vídeo 1 · entregue em 24/11","Vídeo 2 · entregue em 24/11","Carrossel · entregue em 24/11"]},
-  {data:"20/11 a 29/11",titulo:"Lumy Cosméticos",valor:320,conta:"4 vídeos × R$ 80",desc:"1 vídeo entregue e 3 Reels em produção.",itens:["Consciência Negra · entregue em 20/11","Novo Kit de tratamento · em produção","Depoimento cliente · em produção","Básica · em produção"]},
-  {data:"29/11",titulo:"Dr. Adriano",valor:320,conta:"4 vídeos × R$ 80",desc:"4 Reels em produção.",itens:["Já estou bem! · em produção","Medicações · em produção","Depressão e exercício físico · em produção","Coisas que não são sua responsabilidade · em produção"]}
+  {data:"20/11 a 28/11",titulo:"Lumy Cosméticos",valor:320,conta:"4 vídeos × R$ 80",desc:"1 vídeo entregue em 20/11 e 3 Reels produzidos em 28/11.",itens:["Consciência Negra · entregue em 20/11","Novo Kit de tratamento · produzido em 28/11","Depoimento cliente · produzido em 28/11","Básica · produzido em 28/11"]},
+  {data:"28/11",titulo:"Dr. Adriano",valor:320,conta:"4 vídeos × R$ 80",desc:"4 Reels produzidos em 28/11.",itens:["Já estou bem! · produzido em 28/11","Medicações · produzido em 28/11","Depressão e exercício físico · produzido em 28/11","Coisas que não são sua responsabilidade · produzido em 28/11"]}
 ];
 const PIX_CHAVE="67016341000126";
 const PIX_LABEL="67.016.341/0001-26";
@@ -254,7 +254,7 @@ function render(){
       <div class="t-main">
         <span class="badge">Valor total</span>
         <div class="price">${brl(total)}</div>
-        <p class="sub">10 vídeos e 1 carrossel<br>R$ 295,00 entregue · R$ 560,00 em produção</p>
+        <p class="sub">10 vídeos e 1 carrossel</p>
       </div>
       <div class="t-side">
       <ul class="rows">${DEMANDAS.map(d=>`<li><span>${esc(d.titulo)}</span><span>${d.brinde?'<b class="ok">Brinde</b>':typeof d.valor==="number"?brl(d.valor):"—"}</span></li>`).join("")}</ul>
