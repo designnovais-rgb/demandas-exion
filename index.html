@@ -212,13 +212,18 @@ const MESES={
   {nome:"Lumy Cosméticos",conta:"4 vídeos × R$ 80",pecas:[
     ["Consciência Negra","20/11",80,"entregue","vídeo"],["Novo Kit de tratamento","28/11",80,"produzido","vídeo"],["Depoimento cliente","28/11",80,"produzido","vídeo"],["Básica","28/11",80,"produzido","vídeo"]]},
   {nome:"Dr. Adriano",conta:"4 vídeos × R$ 80",pecas:[
-    ["Já estou bem!","28/11",80,"produzido","vídeo"],["Medicações","28/11",80,"produzido","vídeo"],["Depressão e exercício físico","28/11",80,"produzido","vídeo"],["Coisas que não são sua responsabilidade","28/11",80,"produzido","vídeo"]]}
- ]},
- dezembro:{nome:"Dezembro",aberto:true,clientes:[
+    ["Já estou bem!","28/11",80,"produzido","vídeo"],["Medicações","28/11",80,"produzido","vídeo"],["Depressão e exercício físico","28/11",80,"produzido","vídeo"],["Coisas que não são sua responsabilidade","28/11",80,"produzido","vídeo"]]},
   {nome:"Dra. Liliany",conta:"1 carrossel × R$ 55",pecas:[
     ["Estação Lótus continuar","30/11",55,"produzido","carrossel"]]},
   {nome:"Studio Duarte",conta:"1 vídeo × R$ 80",pecas:[
     ["Dezembro chegou","30/11",80,"produzido","vídeo"]]}
+ ]},
+ // Cliente 1, 2, 3... são espaços reservados: trocar pelo cliente real quando entrar a primeira demanda dele
+ dezembro:{nome:"Dezembro",aberto:true,clientes:[
+  {nome:"Cliente 1",conta:"Nenhuma demanda ainda",pecas:[]},
+  {nome:"Cliente 2",conta:"Nenhuma demanda ainda",pecas:[]},
+  {nome:"Cliente 3",conta:"Nenhuma demanda ainda",pecas:[]},
+  {nome:"Cliente 4",conta:"Nenhuma demanda ainda",pecas:[]}
  ]}
 };
 const PLURAL={"vídeo":"vídeos","carrossel":"carrosséis","estático":"estáticos"};
@@ -242,8 +247,8 @@ function abrirMes(id){
   document.body.classList.toggle("aberto",!!m.aberto);
   document.querySelectorAll("[data-mes]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mes===id));
   $("faixa").innerHTML=`<span>Entregas de ${mes}<i></i>EXION<i></i>Ryan Novaes<i></i></span>`.repeat(8);
-  $("sobre").innerHTML=m.aberto?`O que já está pronto de <b>${mes}</b> para a <b>EXION</b>`:`Tudo o que saiu em <b>${mes}</b> para a <b>EXION</b>`;
-  $("contagem").textContent=`${qtd(cs.length,"cliente","clientes")}, ${qtd(todas.length,"peça","peças")}`;
+  $("sobre").innerHTML=m.aberto?`As demandas de <b>${mes}</b> para a <b>EXION</b>`:`Tudo o que saiu em <b>${mes}</b> para a <b>EXION</b>`;
+  $("contagem").textContent=!todas.length?"Nenhuma demanda ainda":`${qtd(cs.length,"cliente","clientes")}, ${qtd(todas.length,"peça","peças")}`;
   $("frase").textContent=m.aberto?"Acompanhe as demandas do mês, separadas por cliente.":"Demandas separadas por cliente, para conferência e pagamento.";
   $("caps").innerHTML=cs.map((c,i)=>`
  <article class="cap">
@@ -256,7 +261,7 @@ function abrirMes(id){
   $("resumo").innerHTML=cs.map(c=>`<li><span>${c.nome}</span><span>${brl(soma(c))}</span></li>`).join("");
   $("rotulo").textContent=m.aberto?`Parcial de ${mes}`:"Valor total";
   $("barraRotulo").textContent=m.aberto?`Parcial de ${mes}`:"Total";
-  $("pecasTotal").textContent=Object.keys(PLURAL).map(k=>[todas.filter(p=>p[4]===k).length,k]).filter(x=>x[0]).map(([n,k])=>qtd(n,k,PLURAL[k])).join(" e ")+(m.aberto?" até agora":"");
+  $("pecasTotal").textContent=!todas.length?"Nenhuma demanda ainda":Object.keys(PLURAL).map(k=>[todas.filter(p=>p[4]===k).length,k]).filter(x=>x[0]).map(([n,k])=>qtd(n,k,PLURAL[k])).join(" e ")+(m.aberto?" até agora":"");
   $("barraTotal").textContent=brl(TOTAL);
   mostrar(1);
   caps=[...document.querySelectorAll(".cap")];
