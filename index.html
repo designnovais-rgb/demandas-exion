@@ -220,7 +220,8 @@ const MESES={
  ]},
  // Cliente 1, 2, 3... são espaços reservados: trocar pelo cliente real quando entrar a primeira demanda dele
  dezembro:{nome:"Dezembro",aberto:true,clientes:[
-  {nome:"Cliente 1",conta:"Nenhuma demanda ainda",pecas:[]},
+  {nome:"Dr. Alan",conta:"1 carrossel × R$ 55",pecas:[
+    ["Empresários","02/12",55,"produzido","carrossel"]]},
   {nome:"Cliente 2",conta:"Nenhuma demanda ainda",pecas:[]},
   {nome:"Cliente 3",conta:"Nenhuma demanda ainda",pecas:[]},
   {nome:"Cliente 4",conta:"Nenhuma demanda ainda",pecas:[]}
@@ -248,7 +249,7 @@ function abrirMes(id){
   document.querySelectorAll("[data-mes]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mes===id));
   $("faixa").innerHTML=`<span>Entregas de ${mes}<i></i>EXION<i></i>Ryan Novaes<i></i></span>`.repeat(8);
   $("sobre").innerHTML=m.aberto?`As demandas de <b>${mes}</b> para a <b>EXION</b>`:`Tudo o que saiu em <b>${mes}</b> para a <b>EXION</b>`;
-  $("contagem").textContent=!todas.length?"Nenhuma demanda ainda":`${qtd(cs.length,"cliente","clientes")}, ${qtd(todas.length,"peça","peças")}`;
+  $("contagem").textContent=!todas.length?"Nenhuma demanda ainda":`${qtd(cs.filter(c=>c.pecas.length).length,"cliente","clientes")}, ${qtd(todas.length,"peça","peças")}`;
   $("frase").textContent=m.aberto?"Acompanhe as demandas do mês, separadas por cliente.":"Demandas separadas por cliente, para conferência e pagamento.";
   $("caps").innerHTML=cs.map((c,i)=>`
  <article class="cap">
